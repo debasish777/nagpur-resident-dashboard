@@ -75,8 +75,8 @@ The model accuracy figures under "Technical details" are typed into `about.techt
 
 ## Put it online
 
-- **GitHub Pages:** push to a repository's `main` branch and set Settings > Pages > Source to "GitHub Actions". The included workflow tests, builds and publishes on every push.
-- **Netlify, Vercel or Cloudflare Pages:** build command `npm run build`, output folder `dist`.
+- **Vercel:** import this GitHub repository in Vercel. It detects Vite automatically; use `npm run build` as the build command and `dist` as the output directory. Pushes to `main` deploy to production, and other branches get preview deployments.
+- **Netlify or Cloudflare Pages:** build command `npm run build`, output folder `dist`.
 - **Your own server:** upload the contents of `dist/`.
 
 "Use my location" needs an https address. Before a busy public launch, check the usage terms for the Esri imagery and OpenStreetMap tiles.
