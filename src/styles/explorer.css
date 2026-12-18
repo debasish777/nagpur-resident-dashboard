@@ -1,0 +1,128 @@
+/* explorer: panel scrolls with the page, map stays put beside it */
+.explorer {
+  display: grid;
+  grid-template-columns: clamp(340px, 33vw, 460px) minmax(0, 1fr);
+}
+.panel {
+  padding: 32px 28px 40px;
+  scroll-margin-top: var(--top);
+  outline: 0;
+}
+.panel > * + * {
+  margin-top: 24px;
+}
+#finder .lede {
+  margin-top: 12px;
+}
+#finder[hidden] + #search {
+  margin-top: 0;
+}
+#search {
+  position: relative;
+}
+#search label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+.field {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+input {
+  width: 100%;
+  height: 46px;
+  padding: 0 14px;
+  border: 1.5px solid #8b807c;
+  border-radius: 4px;
+  background: #fff;
+  font-size: 17px;
+}
+input::placeholder {
+  color: #766b67;
+}
+.field input {
+  flex: 1 1 210px;
+  width: auto;
+}
+#locate {
+  flex: none;
+}
+#locate,
+.plain {
+  height: 46px;
+  padding-inline: 14px;
+  border: 1.5px solid var(--you);
+  border-radius: 4px;
+  background: #fff;
+  color: var(--you);
+  font-weight: 600;
+  white-space: nowrap;
+}
+#locate:hover,
+.plain:hover {
+  background: var(--you);
+  color: #fff;
+}
+#hits {
+  position: absolute;
+  z-index: 1100;
+  left: 0;
+  right: 0;
+  top: 78px;
+  margin: 0;
+  padding: 4px;
+  list-style: none;
+  background: #fff;
+  border: 1.5px solid #8b807c;
+  border-radius: 4px;
+  box-shadow: 0 10px 24px #1d161433;
+}
+#hits button {
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 3px;
+  background: none;
+  text-align: left;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+#hits button:hover,
+#hits button:focus-visible,
+#hits li:first-child button {
+  background: #e8ecfb;
+}
+#hits span {
+  color: var(--soft);
+}
+#status {
+  font-size: 16px;
+  margin-top: 8px;
+  color: var(--you);
+  font-weight: 550;
+}
+#status:empty {
+  display: none;
+}
+#hint h2 {
+  font-size: 20px;
+  font-weight: 650;
+  margin-bottom: 8px;
+}
+#hint ol {
+  padding-left: 22px;
+}
+#hint li + li {
+  margin-top: 8px;
+}
+#hint li::marker {
+  font-weight: 700;
+  color: var(--ox);
+}
+#hint .note {
+  margin-top: 16px;
+}

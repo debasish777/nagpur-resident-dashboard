@@ -1,0 +1,114 @@
+/* Colour roles: oxblood = the site, blue = the visitor's own block and choices, green-to-red = heat risk only. */
+:root {
+  color-scheme: light;
+  --ox: #6e1a10;
+  --ox-d: #4d100a;
+  --you: #1238c4;
+  --ink: #1d1614;
+  --soft: #5d5350;
+  --line: #dcd6d4;
+  --tint: #f3f1f0;
+  --hot: #a8201a;
+  --cool: #14692f;
+  --top: 60px;
+}
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+html {
+  scroll-padding-top: var(--top);
+  scroll-behavior: smooth;
+}
+body {
+  margin: 0;
+  background: #fff;
+  color: var(--ink);
+  font:
+    400 17px/1.5 'Anek Latin Variable',
+    'Anek Devanagari Variable',
+    'Segoe UI',
+    Arial,
+    sans-serif;
+  overflow-x: clip;
+}
+h1,
+h2,
+h3,
+p,
+ul,
+ol {
+  margin: 0;
+}
+h1,
+.band h2 {
+  font-weight: 700;
+  font-stretch: 88%;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+/* Devanagari has marks above and below the line, so headings need more room. */
+:is(:lang(hi), :lang(mr)) :is(h1, h2, h3) {
+  line-height: 1.28;
+  letter-spacing: 0;
+}
+h1 {
+  font-size: clamp(34px, 3.4vw, 46px);
+}
+h3 {
+  font-size: 18px;
+  font-weight: 650;
+  line-height: 1.25;
+}
+a {
+  color: var(--you);
+}
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+button {
+  cursor: pointer;
+}
+:focus-visible {
+  outline: 3px solid var(--you);
+  outline-offset: 2px;
+}
+[hidden] {
+  display: none !important;
+}
+.note {
+  font-size: 15px;
+  color: var(--soft);
+}
+.lede {
+  font-size: 19px;
+  line-height: 1.4;
+  max-width: 62ch;
+}
+.wrap {
+  max-width: 1240px;
+  margin: auto;
+  padding-inline: 24px;
+}
+.skip {
+  position: absolute;
+  left: -999px;
+  z-index: 2000;
+  background: #fff;
+  padding: 12px;
+}
+.skip:focus {
+  left: 8px;
+  top: 8px;
+}
+.hot {
+  color: var(--hot);
+  font-weight: 650;
+}
+.cool {
+  color: var(--cool);
+  font-weight: 650;
+}

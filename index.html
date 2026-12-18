@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Nagpur Resident Dashboard</title>
+    <meta
+      name="description"
+      content="See how hot it gets around your home in Nagpur, why cities get hot, and what you can do about it."
+    />
+    <link rel="icon" href="/favicon.svg" />
+  </head>
+  <!-- The text below is English. Elements marked data-i18n get their text from src/i18n/. -->
+  <body>
+    <div id="welcome" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="welcome-title">
+      <svg id="welcome-map" aria-hidden="true"></svg>
+      <div class="welcome-text">
+        <div class="seg lang" data-lang-switch role="group" data-i18n-label="lang.label"></div>
+        <h1 id="welcome-title">Welcome to Nagpur</h1>
+        <p data-i18n="welcome.text">See how summer heat reaches your street, and what helps to cool it.</p>
+        <button type="button" id="enter" data-i18n="welcome.start">Explore the city</button>
+      </div>
+      <p class="welcome-key" data-i18n="welcome.map">
+        Nagpur’s 136 wards. The redder a ward, the higher its heat risk.
+      </p>
+    </div>
+
+    <div id="page">
+      <a class="skip" href="#panel" data-i18n="skip">Skip to the map search</a>
+
+      <header class="top">
+        <a class="brand" href="#check">
+          <svg viewBox="0 0 8 8" width="30" height="30" aria-hidden="true">
+            <path fill="#fee08b" d="M0 0h4v4H0z" />
+            <path fill="#fc8d59" d="M4 0h4v4H4zM0 4h4v4H0z" />
+            <path fill="#fff" d="M4 4h4v4H4z" />
+          </svg>
+          <span data-i18n="brand">Nagpur Resident Dashboard</span>
+        </a>
+        <nav data-i18n-label="nav.label">
+          <a href="#check" data-i18n="nav.check">Your home</a>
+          <a href="#learn" data-i18n="nav.learn">Why it gets hot</a>
+          <a href="#future" data-i18n="nav.future">Nagpur tomorrow</a>
+          <a href="#wards" data-i18n="nav.wards">Wards</a>
+          <a href="#about" data-i18n="nav.about">About</a>
+        </nav>
+        <div class="seg lang" data-lang-switch role="group" data-i18n-label="lang.label"></div>
+      </header>
+
+      <main>
+        <section id="check" class="explorer" data-i18n-label="nav.check">
+          <div id="panel" class="panel" tabindex="-1">
+            <div id="finder">
+              <h1 data-i18n="finder.title">How hot is it around your home?</h1>
+              <p class="lede" data-i18n="finder.text"></p>
+            </div>
+
+            <form id="search" role="search" autocomplete="off">
+              <label for="q" data-i18n="search.label">Find a ward, lake or park</label>
+              <div class="field">
+                <input
+                  id="q"
+                  type="text"
+                  data-i18n-placeholder="search.placeholder"
+                  aria-controls="hits"
+                  aria-describedby="status"
+                />
+                <button type="button" id="locate" data-i18n="search.locate" hidden>Use my location</button>
+              </div>
+              <ul id="hits" hidden></ul>
+              <p id="status" role="status"></p>
+            </form>
+
+            <div id="hint">
+              <h2 data-i18n="hint.title">How to use the map</h2>
+              <ol id="hint-steps"></ol>
+              <p class="note" data-i18n="hint.note"></p>
+            </div>
+
+            <div id="report" hidden></div>
+          </div>
+
+          <div class="mapcol">
+            <div class="controls">
+              <div class="ctl" role="group" aria-labelledby="l-year">
+                <span id="l-year" data-i18n="map.year">Show heat risk</span>
+                <div class="seg" id="year">
+                  <button type="button" data-v="none" data-i18n="map.off">Off</button>
+                  <button type="button" data-v="26" data-i18n="map.today">Today</button>
+                  <button type="button" data-v="35">2035</button>
+                  <button type="button" data-v="50">2050</button>
+                </div>
+              </div>
+              <div class="ctl" role="group" aria-labelledby="l-path">
+                <span id="l-path" data-i18n="map.future">Which future?</span>
+                <div class="seg" id="path">
+                  <button type="button" data-v="BAU" data-i18n="map.bau">Nothing changes</button>
+                  <button type="button" data-v="RES" data-i18n="map.res">The city acts</button>
+                </div>
+              </div>
+              <div class="ctl" role="group" aria-labelledby="l-warm">
+                <span id="l-warm" data-i18n="map.warming">World warming</span>
+                <div class="seg" data-climate-switch>
+                  <button type="button" data-v="45" data-i18n="map.medium">Medium</button>
+                  <button type="button" data-v="85" data-i18n="map.high">High</button>
+                </div>
+              </div>
+            </div>
+            <div class="mapwrap">
+              <div id="map"></div>
+              <div id="loading" role="status" data-i18n="map.loading">Loading the map…</div>
+              <p id="mapnote" hidden></p>
+            </div>
+            <div class="key">
+              <p id="caption"></p>
+              <ul id="legend"></ul>
+            </div>
+          </div>
+        </section>
+
+        <section id="learn" class="band">
+          <div class="wrap">
+            <h2 data-i18n="learn.title">Why does a city get so hot?</h2>
+            <p class="lede" data-i18n="learn.text"></p>
+            <div class="scene-bar">
+              <p data-i18n="learn.tap">Tap a place in the picture</p>
+              <div class="seg" id="daynight" role="group" data-i18n-label="learn.time">
+                <button type="button" data-v="day" data-i18n="learn.day">Day</button>
+                <button type="button" data-v="night" data-i18n="learn.night">Night</button>
+              </div>
+            </div>
+          </div>
+          <div id="scene"></div>
+          <div class="wrap places">
+            <div id="place-info" aria-live="polite"></div>
+            <div>
+              <h3 data-i18n="learn.scale">How hot the ground gets on a summer day in Nagpur</h3>
+              <div id="place-list"></div>
+            </div>
+          </div>
+          <div class="wrap trees">
+            <div id="lane" aria-hidden="true"></div>
+            <div>
+              <h2 data-i18n="trees.title">What if your lane had more trees?</h2>
+              <p data-i18n="trees.text"></p>
+              <p class="trees-now"><b id="trees-temp"></b> <span data-i18n="trees.ground"></span></p>
+              <p id="trees-step" aria-live="polite"></p>
+              <input
+                id="trees"
+                type="range"
+                min="0"
+                max="4"
+                step="1"
+                value="0"
+                data-i18n-label="trees.slider"
+              />
+              <p class="ends">
+                <span data-i18n="trees.few">Very few</span><span data-i18n="trees.many">Many</span>
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section id="quiz" class="band">
+          <div class="wrap">
+            <h2 data-i18n="quiz.title">True or false?</h2>
+            <p class="lede" data-i18n="quiz.text">Four quick questions about heat.</p>
+            <ol id="questions"></ol>
+            <p id="score" role="status"></p>
+          </div>
+        </section>
+
+        <section id="future" class="band">
+          <div class="wrap">
+            <h2 id="future-title"></h2>
+            <p class="lede" id="future-text"></p>
+            <div class="future-controls">
+              <div class="ctl" role="group" aria-labelledby="l-fyear">
+                <span id="l-fyear" data-i18n="future.year">Choose a year</span>
+                <div class="seg" id="future-year">
+                  <button type="button" data-v="35">2035</button>
+                  <button type="button" data-v="50">2050</button>
+                </div>
+              </div>
+              <div class="ctl" role="group" aria-labelledby="l-fwarm">
+                <span id="l-fwarm" data-i18n="map.warming">World warming</span>
+                <div class="seg" data-climate-switch>
+                  <button type="button" data-v="45" data-i18n="map.medium">Medium</button>
+                  <button type="button" data-v="85" data-i18n="map.high">High</button>
+                </div>
+              </div>
+            </div>
+            <div id="houses"></div>
+            <p class="note" data-i18n="future.note"></p>
+          </div>
+        </section>
+
+        <section id="wards" class="band tint">
+          <div class="wrap">
+            <h2 data-i18n="wards.title">How is your ward doing?</h2>
+            <p class="lede" data-i18n="wards.text"></p>
+            <div class="tools">
+              <label for="wq" data-i18n="wards.find">Ward number</label>
+              <input id="wq" type="text" inputmode="numeric" data-i18n-placeholder="wards.eg" />
+            </div>
+            <div class="scroll">
+              <table id="wt">
+                <thead>
+                  <tr>
+                    <th scope="col" data-k="ward">
+                      <button type="button" data-i18n="wards.col.ward"></button>
+                    </th>
+                    <th scope="col" data-k="temp">
+                      <button type="button" data-i18n="wards.col.temp"></button>
+                    </th>
+                    <th scope="col" data-k="residents" class="res">
+                      <button type="button" data-i18n="wards.col.residents"></button>
+                    </th>
+                    <th scope="col" data-k="now">
+                      <button type="button" data-i18n="wards.col.now"></button>
+                    </th>
+                    <th scope="col" data-k="bau35">
+                      <button type="button" data-i18n="wards.col.bau35"></button>
+                    </th>
+                    <th scope="col" data-k="res35">
+                      <button type="button" data-i18n="wards.col.res35"></button>
+                    </th>
+                    <th scope="col" data-k="bau">
+                      <button type="button" data-i18n="wards.col.bau"></button>
+                    </th>
+                    <th scope="col" data-k="res">
+                      <button type="button" data-i18n="wards.col.res"></button>
+                    </th>
+                    <th scope="col" data-k="gain">
+                      <button type="button" data-i18n="wards.col.gain"></button>
+                    </th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+            <button type="button" id="more" class="plain"></button>
+            <p class="note" id="wards-note"></p>
+          </div>
+        </section>
+
+        <section id="about" class="band">
+          <div class="wrap">
+            <h2 data-i18n="about.title">About this information</h2>
+            <div class="cols" id="about-items"></div>
+            <details>
+              <summary data-i18n="about.tech">Technical details</summary>
+              <p class="note" data-i18n="about.techtext"></p>
+            </details>
+          </div>
+        </section>
+      </main>
+
+      <footer class="foot">
+        <div class="wrap">
+          <p data-i18n="foot.text">This Dashboard covers the 136 wards of Nagpur Municipal Corporation.</p>
+          <a href="#check" data-i18n="foot.link">Check your home</a>
+        </div>
+      </footer>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

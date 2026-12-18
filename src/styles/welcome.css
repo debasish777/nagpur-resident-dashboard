@@ -1,0 +1,105 @@
+/* opening screen */
+#welcome:focus {
+  outline: 0;
+}
+html.welcoming {
+  overflow: hidden;
+}
+#welcome {
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  align-items: center;
+  gap: 0 4vw;
+  padding: 4vh 5vw;
+  background: var(--ox);
+  color: #fff;
+  overflow: auto;
+}
+#welcome.leaving {
+  transform: translateY(-100%);
+  transition: transform 0.65s cubic-bezier(0.7, 0, 0.2, 1);
+}
+#welcome-map {
+  grid-column: 2;
+  grid-row: 1;
+  width: 100%;
+  height: 84vh;
+  overflow: visible;
+}
+#welcome-map path {
+  stroke: var(--ox);
+  stroke-width: 1.4;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ward-in 0.6s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+}
+@keyframes ward-in {
+  from {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+}
+.welcome-text {
+  grid-column: 1;
+  grid-row: 1;
+}
+#welcome h1 {
+  margin-top: 5vh;
+  font-size: clamp(48px, 7.4vw, 118px);
+  font-stretch: 80%;
+  line-height: 0.95;
+}
+#welcome h1:is(:lang(hi), :lang(mr)) {
+  font-size: clamp(42px, 5.6vw, 92px);
+  line-height: 1.2;
+}
+/* each word rises from behind its own line */
+.word {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding-block: 0.1em 0.2em;
+  margin-block: -0.1em -0.2em;
+}
+.word > span {
+  display: inline-block;
+  animation: word-in 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+@keyframes word-in {
+  from {
+    transform: translateY(115%);
+  }
+}
+.welcome-text > p {
+  margin-top: 18px;
+  max-width: 36ch;
+  font-size: clamp(19px, 1.7vw, 25px);
+  line-height: 1.4;
+}
+#enter {
+  min-height: 56px;
+  margin-top: 30px;
+  padding: 8px 30px;
+  border: 0;
+  border-radius: 4px;
+  background: #fee08b;
+  color: var(--ink);
+  font-size: 21px;
+  font-weight: 700;
+}
+#enter:hover {
+  background: #fff;
+}
+#welcome :focus-visible {
+  outline-color: #fff;
+  outline-offset: 3px;
+}
+.welcome-key {
+  position: absolute;
+  right: 5vw;
+  bottom: 2.4vh;
+  font-size: 15px;
+}

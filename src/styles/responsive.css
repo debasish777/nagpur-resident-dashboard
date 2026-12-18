@@ -1,0 +1,242 @@
+@media (max-width: 1180px) {
+  .seg button {
+    padding-inline: 10px;
+    font-size: 15px;
+  }
+  .controls {
+    column-gap: 16px;
+  }
+}
+/* Nine columns: drop the bars before the numbers get tight. */
+@media (max-width: 1100px) {
+  .pc {
+    display: block;
+    min-width: 0;
+  }
+  .pc u {
+    display: none;
+  }
+}
+/* Header on two rows: name and language above, menu below. */
+@media (max-width: 1240px) {
+  :root {
+    --top: 96px;
+  }
+  .top {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: 50px 46px;
+    gap: 0 12px;
+    padding: 0;
+  }
+  .brand {
+    padding-left: 16px;
+    white-space: normal;
+  }
+  .seg.lang {
+    margin-right: 16px;
+  }
+  .top nav {
+    grid-column: 1/-1;
+    grid-row: 2;
+    margin: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .top nav a {
+    flex: 1 0 auto;
+    justify-content: center;
+    padding-inline: 12px;
+    font-size: 16px;
+  }
+}
+@media (max-width: 900px) {
+  .explorer {
+    display: flex;
+    flex-direction: column;
+  }
+  .panel {
+    display: contents;
+  }
+  .panel > * {
+    margin: 0 16px !important;
+  }
+  #finder {
+    order: 1;
+    padding-top: 20px;
+  }
+  #search {
+    order: 2;
+    padding-block: 14px;
+  }
+  .mapcol {
+    order: 3;
+    position: static;
+    height: auto;
+    min-height: 0;
+    border: 0;
+  }
+  #hint,
+  #report {
+    order: 4;
+    padding-block: 24px 36px;
+    scroll-margin-top: var(--top);
+  }
+  #hits {
+    top: 94px;
+  }
+  .mapwrap {
+    flex: none;
+    height: min(62vh, 520px);
+  }
+  .wrap {
+    padding-inline: 16px;
+  }
+  .band {
+    padding-block: 52px;
+  }
+  .cols {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 900px) {
+  .places,
+  .trees {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .trees {
+    margin-top: 56px;
+  }
+  #place-info p {
+    min-height: 0;
+  }
+  #houses {
+    gap: 32px 24px;
+  }
+  #welcome {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: center;
+    padding: 24px 20px 56px;
+  }
+  #welcome-map,
+  .welcome-text {
+    grid-column: 1;
+    grid-row: auto;
+  }
+  #welcome-map {
+    order: 2;
+    height: 38vh;
+    margin-top: 28px;
+  }
+  #welcome h1 {
+    margin-top: 28px;
+  }
+  .welcome-key {
+    position: static;
+    order: 3;
+    margin-top: 12px;
+    text-align: center;
+  }
+}
+@media (max-width: 600px) {
+  .brand {
+    font-size: 18px;
+    gap: 9px;
+  }
+  .brand svg {
+    flex: none;
+    width: 26px;
+  }
+  .top .lang button {
+    padding-inline: 9px;
+  }
+  .top .lang .full {
+    display: none;
+  }
+  .top .lang .short {
+    display: inline;
+  }
+  #questions {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #houses {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #houses > div {
+    display: block;
+  }
+  #houses > div > * + * {
+    margin-top: 8px;
+  }
+  #houses svg {
+    max-width: 260px;
+  }
+  #place-list button {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  #place-list .trk {
+    grid-column: 1/-1;
+    order: 4;
+    margin-bottom: 8px;
+  }
+  .ctl {
+    width: 100%;
+  }
+  .controls .seg {
+    display: flex;
+  }
+  .controls .seg button {
+    flex: 1 1 auto;
+    min-height: 44px;
+    padding-inline: 6px;
+  }
+  .cols {
+    grid-template-columns: 1fr;
+    gap: 26px;
+  }
+  .key {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  table {
+    font-size: 15px;
+    min-width: 560px;
+  }
+  th:first-child,
+  td:first-child {
+    position: sticky;
+    left: 0;
+    background: #fff;
+  }
+  th button {
+    padding: 8px 4px;
+    font-size: 14px;
+  }
+  td {
+    padding: 3px 4px;
+  }
+  .res {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+@media print {
+  .mapcol,
+  #search,
+  .band,
+  .top nav,
+  .foot {
+    display: none !important;
+  }
+  .explorer {
+    display: block;
+  }
+}
