@@ -48,7 +48,7 @@ export default {
 
   'map.year': 'गर्मी का खतरा दिखाएँ',
   'map.off': 'बंद',
-  'map.today': 'आज',
+  'map.today': '2026',
   'map.future': 'कैसा भविष्य?',
   'map.bau': 'कुछ न बदले',
   'map.res': 'शहर कदम उठाए',
@@ -66,7 +66,7 @@ export default {
   'map.zoomin': 'बड़ा करें',
   'map.zoomout': 'छोटा करें',
   'caption.off': 'सिर्फ़ वार्ड की सीमाएँ',
-  'caption.today': 'आज गर्मी का खतरा',
+  'caption.today': '2026 में गर्मी का खतरा',
   'caption.BAU': 'कुछ न बदला तो {year} में गर्मी का खतरा',
   'caption.RES': 'शहर ने कदम उठाए तो {year} में गर्मी का खतरा',
   risk: [null, 'बहुत कम', 'कम', 'मध्यम', 'ज़्यादा', 'बहुत ज़्यादा', 'घर नहीं'],

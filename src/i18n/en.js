@@ -51,7 +51,7 @@ export default {
 
   'map.year': 'Show heat risk',
   'map.off': 'Off',
-  'map.today': 'Today',
+  'map.today': '2026',
   'map.future': 'Which future?',
   'map.bau': 'Nothing changes',
   'map.res': 'The city acts',
@@ -70,7 +70,7 @@ export default {
   'map.zoomin': 'Zoom in',
   'map.zoomout': 'Zoom out',
   'caption.off': 'Ward boundaries only',
-  'caption.today': 'Heat risk today',
+  'caption.today': 'Heat risk in 2026',
   'caption.BAU': 'Heat risk in {year} if nothing changes',
   'caption.RES': 'Heat risk in {year} if the city acts',
   risk: [null, 'Very low', 'Low', 'Medium', 'High', 'Very high', 'No homes'],
