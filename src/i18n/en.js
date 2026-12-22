@@ -75,7 +75,7 @@ export default {
   'caption.RES': 'Heat risk in {year} if the city acts',
   risk: [null, 'Very low', 'Low', 'Medium', 'High', 'Very high', 'No homes'],
 
-  'report.today': 'Around your home today',
+  'report.today': 'Temperature around your home',
   'report.risk': 'Heat risk: {risk}',
   'report.ground':
     'This is how hot roofs, roads and soil get here on a summer day, in ward {n}. The air is usually less hot.',

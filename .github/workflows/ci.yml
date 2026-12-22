@@ -1,4 +1,3 @@
-# Run tests and build on every push to main.
 name: CI
 on:
   push:
