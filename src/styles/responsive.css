@@ -22,7 +22,7 @@
   }
   .top{
     display:grid;
-    grid-template-columns:minmax(0,1fr) auto;
+    grid-template-columns:minmax(0,1fr) auto auto;
     grid-template-rows:50px 46px;
     gap:0 12px;
     padding:0;
@@ -33,6 +33,21 @@
   }
   .seg.lang{
     margin-right:16px;
+  }
+  .partners{
+    padding:4px 10px;
+  }
+  .partners img{
+    height:30px;
+  }
+  .partners .event{
+    padding-inline:10px;
+  }
+  .partners .event b{
+    font-size:15px;
+  }
+  .partners .event small{
+    font-size:9px;
   }
   .top nav{
     grid-column:1/-1;
@@ -147,6 +162,9 @@
   }
   .top .lang button{
     padding-inline:9px;
+  }
+  .partners{
+    display:none;
   }
   .top .lang .full{
     display:none;

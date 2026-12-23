@@ -23,6 +23,43 @@
   font-stretch:88%;
   white-space:nowrap;
 }
+.partners{
+  flex:none;
+  display:flex;
+  align-items:center;
+  gap:18px;
+  margin-left:auto;
+  padding:5px 14px;
+  border-radius:8px;
+  background:#fff;
+}
+.partners img{
+  display:block;
+  width:auto;
+  height:38px;
+}
+.partners .event{
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  padding-inline:14px;
+  border-inline:1px solid #d6d6d6;
+  color:#1b2a5a;
+  line-height:1.05;
+  white-space:nowrap;
+}
+.partners .event b{
+  font-size:19px;
+  font-weight:800;
+  letter-spacing:.06em;
+}
+.partners .event small{
+  font-size:11px;
+  font-weight:600;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:#555;
+}
 .top nav{
   display:flex;
   align-self:stretch;
