@@ -33,6 +33,7 @@ function today(b) {
   return `<section><h2>${t('report.today')}</h2>
     <div class="temp"><b>${formatTemp(b.temp)}</b><span>${risk}</span></div>
     <p class="note">${t('report.ground', { n: b.ward })}</p>
+    <p class="riskwhy">${t('report.riskwhy')}</p>
     ${rankStrip(b.rank)}
     <p>${t(versusWard, { t: formatAmount(diff) })}</p>
     <h3>${t('report.why')}</h3>

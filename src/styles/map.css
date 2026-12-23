@@ -137,12 +137,23 @@
 .risk {
   white-space: nowrap;
 }
-.info {
-  background: #fff;
-  padding: 6px 11px;
+.hover-tip {
+  padding: 6px 10px;
+  border: 0;
   border-radius: 4px;
-  font-size: 15px;
-  box-shadow: 0 1px 5px #0005;
+  box-shadow: 0 1px 6px #0006;
+  font:
+    15px/1.4 'Anek Latin Variable',
+    'Anek Devanagari Variable',
+    sans-serif;
+  color: var(--ink);
+  pointer-events: none;
+}
+.keynote {
+  flex-basis: 100%;
+  font-size: 14px;
+  color: var(--soft);
+  line-height: 1.35;
 }
 .leaflet-container {
   font-size: 14px;

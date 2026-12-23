@@ -69,6 +69,9 @@ export default {
   'map.notiles': 'The background picture could not load, so this is a plain map with lakes and parks.',
   'map.zoomin': 'Zoom in',
   'map.zoomout': 'Zoom out',
+  'key.note':
+    'The colour shows heat risk compared with the rest of Nagpur, not temperature. All of Nagpur is hot in summer. The colours show which areas need help first.',
+  'tip.temp': 'Ground temperature: {t}',
   'caption.off': 'Ward boundaries only',
   'caption.today': 'Heat risk in 2026',
   'caption.BAU': 'Heat risk in {year} if nothing changes',
@@ -78,7 +81,9 @@ export default {
   'report.today': 'Temperature around your home',
   'report.risk': 'Heat risk: {risk}',
   'report.ground':
-    'This is how hot roofs, roads and soil get here on a summer day, in ward {n}. The air is usually less hot.',
+    'Ground temperature in ward {n}: how hot roofs, roads and soil got on summer days in 2026, measured by satellite in the late morning. The air is usually less hot.',
+  'report.riskwhy':
+    'Heat risk is not the same as temperature. It also counts how many people live here and how easily they can cope, so a hotter place can have a lower risk.',
   'report.rank': 'Hotter than {n} out of 100 places in Nagpur',
   'report.cool': 'Cooler',
   'report.hot': 'Hotter',
@@ -272,6 +277,14 @@ export default {
       'It brings together how hot a place gets, how many people live there, and how hard it is for them to cope. Water, income and nearby health care all matter.',
     ],
     [
+      'How are the colour levels decided?',
+      'Every lived-in square got a heat risk score. The scores were split into five levels using natural breaks, a common method that keeps similar scores together. So the levels compare places within Nagpur: “Very low” means lower risk than most of Nagpur, not that it is cool. There is no official national scale for this. The 2026 limits are kept for 2035 and 2050, so the years can be compared.',
+    ],
+    [
+      'What counts as hot or extreme?',
+      'There is no official limit for how hot the ground gets. Official warnings use air temperature. In the plains, the India Meteorological Department declares a heatwave when the highest air temperature reaches 45 °C, or reaches 40 °C and is 4.5 °C above normal. At 47 °C, or more than 6.4 °C above normal, it is a severe heatwave. For people outdoors, scientists use the Universal Thermal Climate Index (UTCI), where above 46 °C means extreme heat stress. Working that out needs air temperature, humidity, wind and sunshine, which this map does not have.',
+    ],
+    [
       'What are the two futures?',
       'In one, the city grows as it does now. In the other, it grows with more trees, better homes and water for more families.',
     ],
@@ -282,7 +295,7 @@ export default {
   ],
   'about.tech': 'Technical details',
   'about.techtext':
-    'Land surface temperature and NDVI: Landsat 8/9, summer 2026 (USGS). Built-up: GHSL (EC JRC). Local climate zones: own classification. Future warming: NASA NEX-GDDP-CMIP6, SSP2-4.5 (medium) and SSP5-8.5 (high), with Business-as-usual and Resilient land-use pathways. Model: Random Forest on a 50 m grid, spatial cross-validation R² 0.72, RMSE 1.4 °C. Risk = hazard × exposure × vulnerability, with 2026 class limits kept for later years. Population: Census of India 2011. Lakes, parks and street map © OpenStreetMap contributors. Imagery © Esri.',
+    'Land surface temperature and NDVI: Landsat 8/9, summer 2026 (USGS). Built-up: GHSL (EC JRC). Local climate zones: own classification. Future warming: NASA NEX-GDDP-CMIP6, SSP2-4.5 (medium) and SSP5-8.5 (high), with Business-as-usual and Resilient land-use pathways. Model: Random Forest on a 50 m grid, spatial cross-validation R² 0.72, RMSE 1.4 °C. Risk = hazard × exposure × vulnerability, with 2026 class limits kept for later years. Population: Census of India 2011. Lakes, parks and street map © OpenStreetMap contributors. Imagery © Esri. Risk classes: Fisher–Jenks natural breaks (5 classes) on the 2026 risk score of lived-in 50 m cells (limits 0.2286, 0.3468, 0.4685, 0.6203), kept fixed for later years; they are relative to Nagpur, not a national standard. LST is a late-morning Landsat measurement (about 10:30 am local time).',
   'foot.text': 'This Dashboard covers the 136 wards of Nagpur Municipal Corporation.',
   'foot.link': 'Check your home',
 };

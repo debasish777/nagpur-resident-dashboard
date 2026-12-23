@@ -1,5 +1,5 @@
-// Risk colours, indexed by the class code stored in the grid (1-6). Names are under "risk" in src/i18n/.
-export const CLASS_COLORS = [null, '#1a9850', '#91cf60', '#fee08b', '#fc8d59', '#d73027', '#e0e0e0'];
+// Risk colours, yellow to dark red (no green: every part of Nagpur is hot in summer), indexed by the class code stored in the grid (1-6). Names are under "risk" in src/i18n/.
+export const CLASS_COLORS = [null, '#ffffb2', '#fecc5c', '#fd8d3c', '#f03b20', '#bd0026', '#d9d9d9'];
 export const HIGH = 4; // High and above count as "high risk"
 export const NO_RESIDENTS = 6;
 
