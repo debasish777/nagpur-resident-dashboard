@@ -19,7 +19,6 @@ Open the address it prints. Opening `index.html` directly does not work, because
 | `npm test` | Checks the data and calculations against the model summary |
 | `npm run build` | Makes the finished site in `dist/` |
 | `npm run preview` | Serves `dist/` locally |
-| `npm run format` | Tidies code style |
 
 ## Structure
 

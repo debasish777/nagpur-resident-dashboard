@@ -1,16 +1,14 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
     <title>Nagpur Resident Dashboard</title>
     <meta
       name="description"
-      content="See how hot it gets around your home in Nagpur, why cities get hot, and what you can do about it."
-    />
-    <link rel="icon" href="/favicon.svg" />
+      content="See how hot it gets around your home in Nagpur, why cities get hot, and what you can do about it."/>
+    <link rel="icon" href="/favicon.svg"/>
   </head>
-  <!-- The text below is English. Elements marked data-i18n get their text from src/i18n/. -->
   <body>
     <div id="welcome" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="welcome-title">
       <svg id="welcome-map" aria-hidden="true"></svg>
@@ -31,9 +29,9 @@
       <header class="top">
         <a class="brand" href="#check">
           <svg viewBox="0 0 8 8" width="30" height="30" aria-hidden="true">
-            <path fill="#fee08b" d="M0 0h4v4H0z" />
-            <path fill="#fc8d59" d="M4 0h4v4H4zM0 4h4v4H0z" />
-            <path fill="#fff" d="M4 4h4v4H4z" />
+            <path fill="#fee08b" d="M0 0h4v4H0z"/>
+            <path fill="#fc8d59" d="M4 0h4v4H4zM0 4h4v4H0z"/>
+            <path fill="#fff" d="M4 4h4v4H4z"/>
           </svg>
           <span data-i18n="brand">Nagpur Resident Dashboard</span>
         </a>
@@ -63,8 +61,7 @@
                   type="text"
                   data-i18n-placeholder="search.placeholder"
                   aria-controls="hits"
-                  aria-describedby="status"
-                />
+                  aria-describedby="status"/>
                 <button type="button" id="locate" data-i18n="search.locate" hidden>Use my location</button>
               </div>
               <ul id="hits" hidden></ul>
@@ -153,8 +150,7 @@
                 max="4"
                 step="1"
                 value="0"
-                data-i18n-label="trees.slider"
-              />
+                data-i18n-label="trees.slider"/>
               <p class="ends">
                 <span data-i18n="trees.few">Very few</span><span data-i18n="trees.many">Many</span>
               </p>
@@ -202,7 +198,7 @@
             <p class="lede" data-i18n="wards.text"></p>
             <div class="tools">
               <label for="wq" data-i18n="wards.find">Ward number</label>
-              <input id="wq" type="text" inputmode="numeric" data-i18n-placeholder="wards.eg" />
+              <input id="wq" type="text" inputmode="numeric" data-i18n-placeholder="wards.eg"/>
             </div>
             <div class="scroll">
               <table id="wt">

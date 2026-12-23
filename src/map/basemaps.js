@@ -1,7 +1,7 @@
-import L from 'leaflet';
-import { $ } from '../dom.js';
-import { t } from '../i18n/index.js';
-import { onChange } from '../state.js';
+import L from'leaflet';
+import{$}from'../dom.js';
+import{t}from'../i18n/index.js';
+import{onChange}from'../state.js';
 
 export function addBasemaps(map,nature){
   const satellite=L.tileLayer(
@@ -48,9 +48,9 @@ function fallBack(map,layer,plain){
     note.hidden=true;
   });
   layer.on('tileerror',()=>{
-    if(!failed()) return;
+    if(!failed())return;
     setTimeout(()=>{
-      if(!failed()) return;
+      if(!failed())return;
       layer.remove();
       plain.addTo(map);
       note.textContent=t('map.notiles');
