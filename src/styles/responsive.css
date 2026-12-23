@@ -16,7 +16,7 @@
     display:none;
   }
 }
-@media (max-width:1240px){
+@media (max-width:1760px){
   :root{
     --top:96px;
   }
