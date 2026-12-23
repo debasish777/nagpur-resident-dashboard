@@ -105,7 +105,8 @@ function addHoverInfo(map, grid) {
       const cls = grid.fields[fieldName('cls', scenario, state.climate)][i];
       lines.push(t('report.risk', { risk: t('risk')[cls] }));
     }
-    lines.push(t('tip.temp', { t: formatTemp(grid.degrees('lst_B26', i)) }));
+    const lst = fieldName('lst', scenario || 'B26', state.climate);
+    lines.push(t('tip.temp', { t: formatTemp(grid.degrees(lst, i)) }));
     tip.setLatLng(latlng).setContent(lines.join('<br>'));
     if (!map.hasLayer(tip)) tip.addTo(map);
   });

@@ -82,6 +82,12 @@ export default {
   'report.risk': 'Heat risk: {risk}',
   'report.ground':
     'Ground temperature in ward {n}: how hot roofs, roads and soil got on summer days in 2026, measured by satellite in the late morning. The air is usually less hot.',
+  'report.when.now': 'Summer 2026',
+  'report.when.BAU': '{year}, if nothing changes',
+  'report.when.RES': '{year}, if the city acts',
+  'report.groundfuture':
+    'Expected ground temperature in ward {n}, worked out by the model from today’s satellite data. It is an estimate, not a measurement.',
+  'report.effects2026': 'These effects are for 2026.',
   'report.riskwhy':
     'Heat risk is not the same as temperature. It also counts how many people live here and how easily they can cope, so a hotter place can have a lower risk.',
   'report.rank': 'Hotter than {n} out of 100 places in Nagpur',

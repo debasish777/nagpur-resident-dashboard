@@ -164,3 +164,9 @@
   border-left: 4px solid var(--ox);
   font-size: 16px;
 }
+
+#report .when {
+  margin-bottom: 4px;
+  color: var(--soft);
+  font-weight: 600;
+}

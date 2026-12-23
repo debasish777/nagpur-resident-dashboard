@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { gunzipSync } from 'node:zlib';
 import { Grid } from '../src/grid.js';
-import { heatRank, scenarioSummary, wardSummaries } from '../src/stats.js';
+import { heatRank, scenarioSummary, wardMeans, wardSummaries } from '../src/stats.js';
 
 const read = (file) => readFileSync(new URL(`../public/data/${file}`, import.meta.url));
 const raw = gunzipSync(read('grid.bin'));
@@ -52,4 +52,16 @@ test('facts run from least to most green, and lakes are coolest', () => {
     [...trees].sort((a, b) => b - a),
   );
   assert.equal(places.lake, Math.min(...Object.values(places)));
+});
+
+test('future ranks and ward averages use their own year', () => {
+  const rank = heatRank(grid, 'lst_BAU50_45');
+  assert.equal(rank(-32768), 0);
+  const now = wardMeans(grid, 'lst_B26');
+  const later = wardMeans(grid, 'lst_BAU50_45');
+  assert.equal(later.size, 136);
+  for (const [ward, mean] of now) {
+    assert.ok(Math.abs(mean - grid.wardMean(ward)) < 0.01, `ward ${ward}`);
+    assert.ok(later.get(ward) > mean, `ward ${ward} warms by 2050`);
+  }
 });

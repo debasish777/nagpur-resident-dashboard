@@ -9,7 +9,7 @@ import { $, isMobile, scrollMode, scrollToMap, setHash, setStatus } from './dom.
 import { firstLanguage, initLanguage, t } from './i18n/index.js';
 import { createMap } from './map/index.js';
 import { onChange, setState, state } from './state.js';
-import { heatRank } from './stats.js';
+import { heatRank, wardMeans } from './stats.js';
 import { initControls, initLanguageSwitches, initTextLists } from './ui/controls.js';
 import { initFuture } from './ui/future.js';
 import { initLearn } from './ui/learn.js';
@@ -56,7 +56,14 @@ async function start() {
   initSearch({ wardNumbers: map.wardNumbers, places, onWard: goToWard, onPlace: goToPlace });
 
   const grid = await gridLoading;
-  const rank = heatRank(grid);
+  // Ranks and ward averages for each year and future, worked out the first time they are needed.
+  const ranks = {};
+  const means = {};
+  const stats = {
+    rank: (field, value) => (ranks[field] ??= heatRank(grid, field))(value),
+    wardMean: (field, ward) =>
+      field === 'lst_B26' ? grid.wardMean(ward) : (means[field] ??= wardMeans(grid, field)).get(ward),
+  };
   $('loading').remove();
 
   const pickBlock = (i) => {
@@ -74,14 +81,17 @@ async function start() {
     $('report').hidden = !selected;
     if (selected) {
       map.showBlock(grid, i);
-      renderReport(grid, rank, i);
+      renderReport(grid, stats, i);
       setHash(`#block-${i}`);
     } else {
       map.clearBlock();
       setHash('#check');
     }
   });
-  onChange(['climate', 'lang'], () => state.block !== null && renderReport(grid, rank, state.block));
+  onChange(
+    ['year', 'path', 'climate', 'lang'],
+    () => state.block !== null && renderReport(grid, stats, state.block),
+  );
   onChange(['year', 'path', 'climate'], map.redraw);
 
   map.addGrid(grid, pickBlock);

@@ -44,9 +44,13 @@ export function wardSummaries(grid, climate) {
   });
 }
 
-/** Returns a function giving the percentage of blocks cooler than a stored value (hundredths of a degree). */
-export function heatRank(grid) {
-  const sorted = Int16Array.from(grid.cells, (i) => grid.fields.lst_B26[i]).sort();
+/**
+ * Returns a function giving the percentage of blocks cooler than a stored value (hundredths of a degree),
+ * among all blocks in the same year and future.
+ */
+export function heatRank(grid, field = 'lst_B26') {
+  const values = grid.fields[field];
+  const sorted = Int16Array.from(grid.cells, (i) => values[i]).sort();
   return (value) => {
     let lo = 0;
     let hi = sorted.length;
@@ -57,4 +61,16 @@ export function heatRank(grid) {
     }
     return (lo / sorted.length) * 100;
   };
+}
+
+/** Mean temperature of each ward (°C) for one temperature field. */
+export function wardMeans(grid, field) {
+  const sums = new Map();
+  const values = grid.fields[field];
+  for (const i of grid.cells) {
+    const ward = grid.fields.ward[i];
+    const [sum, n] = sums.get(ward) || [0, 0];
+    sums.set(ward, [sum + values[i], n + 1]);
+  }
+  return new Map([...sums].map(([ward, [sum, n]]) => [ward, sum / n / 100]));
 }

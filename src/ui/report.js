@@ -1,43 +1,61 @@
 import { $, formatAmount, formatTemp, riskTag } from '../dom.js';
 import { t } from '../i18n/index.js';
-import { fieldName, state } from '../state.js';
+import { fieldName, mapScenario, state } from '../state.js';
 
 const SMALL = 0.05; // effects below this round to 0.0 °C
 const NO_HOMES = 6;
 
-/** Show the result for one block. rank() gives the percentage of the city that is cooler. */
-export function renderReport(grid, rank, i) {
+/**
+ * Show the result for one block. The top part follows the year and future chosen above the map
+ * (2026 when the map shows 2026 or no colours). stats.rank(field, value) gives the percentage of the
+ * city that is cooler in that same year; stats.wardMean(field, ward) the ward's average.
+ */
+export function renderReport(grid, stats, i) {
   const { fields } = grid;
   const ward = fields.ward[i];
+  const scenario = mapScenario() || 'B26';
+  const lst = fieldName('lst', scenario, state.climate);
+  const tempIn = (s) => grid.degrees(fieldName('lst', s, state.climate), i);
+  const riskIn = (s) => fields[fieldName('cls', s, state.climate)][i];
   const block = {
     ward,
-    temp: grid.degrees('lst_B26', i),
-    wardMean: grid.wardMean(ward),
-    risk: fields.cls_B26[i],
-    rank: Math.round(rank(fields.lst_B26[i])),
+    scenario,
+    temp: tempIn(scenario),
+    wardMean: stats.wardMean(lst, ward),
+    risk: riskIn(scenario),
+    rank: Math.round(stats.rank(lst, fields[lst][i])),
     buildings: grid.degrees('bld_c', i),
     plants: grid.degrees('veg_c', i),
     greening: grid.degrees('tree_dT', i),
     driver: fields.drv[i],
     empty: fields.pop[i] === 0,
-    tempIn: (scenario) => grid.degrees(fieldName('lst', scenario, state.climate), i),
-    riskIn: (scenario) => fields[fieldName('cls', scenario, state.climate)][i],
+    tempIn,
+    riskIn,
   };
   $('report').innerHTML = today(block) + actions(block) + unchanged(block) + cooler(block);
+}
+
+/** "Summer 2026", "2050, if nothing changes" or "2050, if the city acts". */
+function when(scenario) {
+  if (scenario === 'B26') return t('report.when.now');
+  return t(`report.when.${scenario.slice(0, 3)}`, { year: `20${scenario.slice(3)}` });
 }
 
 function today(b) {
   const diff = b.temp - b.wardMean;
   const versusWard = Math.abs(diff) < SMALL ? 'report.same' : diff > 0 ? 'report.above' : 'report.below';
+  const future = b.scenario !== 'B26';
   const risk = b.risk === NO_HOMES ? riskTag(b.risk) : t('report.risk', { risk: riskTag(b.risk) });
   return `<section><h2>${t('report.today')}</h2>
+    <p class="when">${when(b.scenario)}</p>
     <div class="temp"><b>${formatTemp(b.temp)}</b><span>${risk}</span></div>
-    <p class="note">${t('report.ground', { n: b.ward })}</p>
+    <p class="note">${t(future ? 'report.groundfuture' : 'report.ground', { n: b.ward })}</p>
     <p class="riskwhy">${t('report.riskwhy')}</p>
     ${rankStrip(b.rank)}
     <p>${t(versusWard, { t: formatAmount(diff) })}</p>
     <h3>${t('report.why')}</h3>
     <ul class="effects">${effect('report.buildings', b.buildings, 'shade')}${effect('report.plants', b.plants, 'removes')}</ul>
+    ${future ? `<p class="note">${t('report.effects2026')}</p>` : ''}
     ${b.empty ? `<p class="note">${t('report.nohomes')}</p>` : ''}
   </section>`;
 }
@@ -80,7 +98,7 @@ function actions(b) {
 function unchanged(b) {
   return `<section><h2>${t('report.bau')}</h2>
     ${dotScale([
-      { label: t('map.today'), temp: b.temp, note: riskNote(b.risk) },
+      { label: t('map.today'), temp: b.tempIn('B26'), note: riskNote(b.riskIn('B26')) },
       { label: '2035', temp: b.tempIn('BAU35'), note: riskNote(b.riskIn('BAU35')) },
       { label: '2050', temp: b.tempIn('BAU50'), note: riskNote(b.riskIn('BAU50')), tone: 'hot' },
     ])}
